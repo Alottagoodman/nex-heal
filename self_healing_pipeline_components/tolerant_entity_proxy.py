@@ -312,7 +312,8 @@ def heal_entity(
     client: Optional[OpenAI] = None,
     model: Optional[str] = None,
 ) -> TolerantEntityProxy:
-    active_client = client or OpenAI()
+    active_api_key = os.getenv('OPENAI_API_KEY') or 'mock-key-for-offline-ci'
+    active_client = client or OpenAI(api_key=active_api_key)
     active_cache_path = cache_path or Path("/tmp/nex_heal_cache/smt_verified_aliases.json")
     alias_cache = PersistentAliasCache(cache_file_path=active_cache_path)
     engine = AgnosticAliasEngine(client=active_client, model=model)

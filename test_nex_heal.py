@@ -392,6 +392,16 @@ def test_suite_all() -> None:
 
     # TEST 8: CLI Subprocess & Stdin Pipe Ingestion
     print("\n[*] TEST 8: CLI Stdin Pipe & Process Ingestion...")
+    # Pre-warm cache for test_08 so subprocess resolves 100% offline in CI
+    cli_shape = {"client_acc_num": "PIPE-900", "status": "ACTIVE"}
+    from self_healing_pipeline_components.tolerant_entity_proxy import _compute_topology_fingerprint
+    cache.set_alias_entry(
+        f"fintech_treasury::{_compute_topology_fingerprint(cli_shape)}",
+        "account_number",
+        "client_acc_num",
+        "FINTECH_TREASURY",
+        "BIJECTIVE_IDENTITY",
+    )
     cli_payload = json.dumps({"client_acc_num": "PIPE-900", "status": "ACTIVE"})
     cli_cmd = [
         sys.executable,
