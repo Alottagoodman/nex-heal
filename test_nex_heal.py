@@ -55,6 +55,7 @@ class MockSMTAliasEngine(AgnosticAliasEngine):
     def __init__(self) -> None:
         self.model = "gpt-6-luna"
         self.client = None
+        self.client = None
 
     def resolve_key(
         self,
@@ -393,6 +394,14 @@ def test_suite_all() -> None:
 
     # TEST 8: CLI Subprocess & Stdin Pipe Ingestion
     print("\n[*] TEST 8: CLI Stdin Pipe & Process Ingestion...")
+    from self_healing_pipeline_components.tolerant_entity_proxy import _compute_topology_fingerprint
+    cache.set_alias_entry(
+        f"fintech_treasury::{_compute_topology_fingerprint({'client_acc_num': 'PIPE-900', 'status': 'ACTIVE'})}",
+        "account_number",
+        "client_acc_num",
+        "FINTECH_TREASURY",
+        "BIJECTIVE_IDENTITY",
+    )
     from self_healing_pipeline_components.tolerant_entity_proxy import _compute_topology_fingerprint
     cache.set_alias_entry(
         f"fintech_treasury::{_compute_topology_fingerprint({'client_acc_num': 'PIPE-900', 'status': 'ACTIVE'})}",

@@ -5,7 +5,7 @@ and speculative nex-box CoW trial-and-rollback sandboxing.
 Accelerated automatically via nex_heal_rs SIMD BLAKE3 core when installed.
 """
 from __future__ import annotations
-
+import os
 import hashlib
 import json
 from pathlib import Path
