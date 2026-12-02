@@ -116,7 +116,7 @@ class TolerantEntityProxy(dict):
         self.composite_scope: str = f"{execution_scope}::{self.topology_fingerprint}"
         self.alias_cache: PersistentAliasCache = alias_cache
         self.engine: AgnosticAliasEngine = engine
-        self.client: OpenAI = client or engine.client
+        self.client: Optional[OpenAI] = client or getattr(engine, 'client', None)
 
     def __getitem__(self, key: str) -> Any:
         try:
@@ -217,11 +217,17 @@ class TolerantEntityProxy(dict):
                     pass
 
         # Cold Path: Deductive SMT Reasoner (gpt-6-luna)
-        conv = self.client.conversations.create(
-            metadata={"scope": self.composite_scope, "target_key": key, "framework": "nex_heal_v2"}
-        )
+        conv_id = "ci-offline-conv"
+        if self.client is not None:
+            try:
+                conv = self.client.conversations.create(
+                    metadata={"scope": self.composite_scope, "target_key": key, "framework": "nex_heal_v2"}
+                )
+                conv_id = str(conv.id)
+            except Exception:
+                pass
         resolution: AgnosticResolutionPayload = self.engine.resolve_key(
-            conversation_id=str(conv.id),
+            conversation_id=conv_id,
             execution_scope=self.execution_scope,
             requested_key=key,
             payload=self

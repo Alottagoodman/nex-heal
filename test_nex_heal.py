@@ -54,6 +54,7 @@ class MockSMTAliasEngine(AgnosticAliasEngine):
     """Deterministic AST Mock Engine for zero-cost / offline continuous integration."""
     def __init__(self) -> None:
         self.model = "gpt-6-luna"
+        self.client = None
 
     def resolve_key(
         self,
@@ -392,6 +393,14 @@ def test_suite_all() -> None:
 
     # TEST 8: CLI Subprocess & Stdin Pipe Ingestion
     print("\n[*] TEST 8: CLI Stdin Pipe & Process Ingestion...")
+    from self_healing_pipeline_components.tolerant_entity_proxy import _compute_topology_fingerprint
+    cache.set_alias_entry(
+        f"fintech_treasury::{_compute_topology_fingerprint({'client_acc_num': 'PIPE-900', 'status': 'ACTIVE'})}",
+        "account_number",
+        "client_acc_num",
+        "FINTECH_TREASURY",
+        "BIJECTIVE_IDENTITY",
+    )
     # Pre-warm cache for test_08 so subprocess resolves 100% offline in CI
     cli_shape = {"client_acc_num": "PIPE-900", "status": "ACTIVE"}
     from self_healing_pipeline_components.tolerant_entity_proxy import _compute_topology_fingerprint
