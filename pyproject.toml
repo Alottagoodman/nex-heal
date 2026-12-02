@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nex-heal"
+version = "0.2.0"
+description = "SMT-Verified Self-Healing Schema & Tool Dispatch Middleware for Autonomous AI Agents"
+readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
+requires-python = ">=3.10"
+authors = [
+    { name = "The Trinity", email = "inquiries@houseoflawpc.com" }
+]
+keywords = [
+    "ai-agents",
+    "smt",
+    "self-healing",
+    "tool-dispatch",
+    "category-theory",
+    "functors",
+    "pydantic-v2",
+    "gpt-6-luna"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = [
+    "openai>=1.50.0",
+    "pydantic>=2.0.0"
+]
+
+[project.optional-dependencies]
+fast = [
+    "nex-heal-rs>=0.2.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/houseoflawpc/nex-heal"
+Documentation = "https://github.com/houseoflawpc/nex-heal#readme"
+Repository = "https://github.com/houseoflawpc/nex-heal.git"
+
+[tool.setuptools]
+py-modules = ["nex_heal"]
+packages = [
+    "self_healing_pipeline_components",
+    "middleware"
+]
